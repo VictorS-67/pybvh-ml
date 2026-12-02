@@ -19,7 +19,7 @@ PyTorch is never required: all core functions take and return NumPy arrays, and 
 
 ## Requirements
 
-- Python >= 3.9
+- Python >= 3.10
 - [pybvh](https://github.com/VictorS-67/pybvh) >= 0.8.1, < 0.9
 - NumPy >= 1.21
 

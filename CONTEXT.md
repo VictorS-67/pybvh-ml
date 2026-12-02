@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Name** | pybvh-ml |
-| **Language** | Python 3 (>= 3.9) |
+| **Language** | Python 3 (>= 3.10) |
 | **Dependencies** | `pybvh` (required), `numpy` (required), `h5py` (optional), `torch` (optional) |
 | **Primary use-case** | ML bridge layer: convert pybvh motion data into training-ready tensors, provide augmentation pipelines, dataset classes, and skeleton graph metadata |
 | **Design principles** | **numpy core, PyTorch extras** (torch is optional), **composable** (each component works standalone), **opinionated but transparent** (makes layout/format choices, documents them clearly) |
@@ -50,7 +50,7 @@ conda run -n pybvh_ml pytest tests/test_pybvh_ml.py -v
 ```
 
 This env has:
-- Python 3.9
+- Python 3.9, under the 3.10 floor: the env must be rebuilt on Python 3.10 or later before the command above runs
 - numpy, matplotlib, pytest
 - torch 2.8.0+cpu (CPU-only)
 - h5py 3.14.0

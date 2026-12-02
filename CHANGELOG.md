@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Breaking changes
+
+- **Python 3.9 is no longer supported; the minimum is now Python 3.10.** Python 3.9 reached its end of life in October 2025. `requires-python` is now `>=3.10`, the 3.9 classifier is gone, and the test matrix starts at 3.10.
+
 ## [0.6.0] - 2026-08-06
 
 Per-joint and per-node **position streams**. Until now pybvh-ml transformed rotations only — `joint_rot` was always a rotation array and `root_pos` the single positional array anywhere in the library, which excluded most of skeleton action recognition (ST-GCN, CTR-GCN, PySKL consume joint *positions* almost exclusively) and half of motion generation. `MotionArrays` now carries `joint_pos` and `node_pos` beside `joint_rot`, every augmentation transforms them, `preprocess_directory` stores them, and the packers take a `streams=` that names what goes into the tensor — so `pack_to_ctv(arrays, streams=("joint_pos",))` is `(3, T, J)`, the canonical ST-GCN input, with `skeleton_info["edges"]` indexing its vertices one-to-one. This is purely additive: the default `streams` is byte-identical to 0.5.0's output, and no existing call site changes.
