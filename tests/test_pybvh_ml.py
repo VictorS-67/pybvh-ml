@@ -4584,7 +4584,7 @@ class TestLegacyStepContract:
         The step declares an unreadable signature explicitly rather than
         borrowing a builtin, because which builtins are inspectable moved
         between Python versions — `print` raises on 3.9 and does not on
-        3.12, so a test written against it passes on half the CI matrix.
+        3.12, so a test written against it passes on part of the CI matrix.
         """
         import inspect
 
