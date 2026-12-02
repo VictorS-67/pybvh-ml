@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Name** | pybvh-ml |
-| **Language** | Python 3 (>= 3.9) |
+| **Language** | Python 3 (>= 3.10) |
 | **Dependencies** | `pybvh` (required), `numpy` (required), `h5py` (optional), `torch` (optional) |
 | **Primary use-case** | ML bridge layer: convert pybvh motion data into training-ready tensors, provide augmentation pipelines, dataset classes, and skeleton graph metadata |
 | **Design principles** | **numpy core, PyTorch extras** (torch is optional), **composable** (each component works standalone), **opinionated but transparent** (makes layout/format choices, documents them clearly) |

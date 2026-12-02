@@ -87,7 +87,7 @@ This will change at **1.0**: from then on, pybvh-ml will commit to strict semver
 
 ## Requirements
 
-- Python >= 3.9
+- Python >= 3.10
 - [pybvh](https://github.com/VictorS-67/pybvh) >= 0.8.2, < 0.9
 - NumPy >= 1.21
 
